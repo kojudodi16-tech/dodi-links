@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official DODI links page on TikTok, Instagram, and SoundCloud">
+  <meta name="keywords" content="Dodi, TikTok, Instagram, SoundCloud, Links">
+  <meta name="author" content="Dodi">
+  <title>DODI • Links</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: url('https://i.pinimg.com/originals/22/25/76/222576406580440897.jpg') no-repeat center center / cover fixed;
+      display: grid;
+      place-items: center;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #fff;
+    }
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4);
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.55);
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 48px;
+      text-shadow: 0 0 15px cyan;
+    }
+    .links { margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: 2px solid cyan;
+      color: cyan;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover { 
+      background: cyan; 
+      color: #000; 
+      transform: scale(1.05);
+    }
+    footer { 
+      margin-top: 20px; 
+      font-size: 12px; 
+      opacity: 0.7; 
+    }
+
+    .audio-controls {
+      margin-top: 20px;
+    }
+    .audio-controls button {
+      margin: 5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid cyan;
+      background: transparent;
+      color: cyan;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .audio-controls button:hover {
+      background: cyan;
+      color: #000;
+    }
+    .audio-controls input[type="range"] {
+      margin: 5px;
+    }
+
+    iframe {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="card">
+    <h1>DODI</h1>
+    <div class="links">
+      <a class="btn" href="https://www.tiktok.com/@thugangel20ny" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="btn" href="https://www.instagram.com/basedd0di/?hl=fr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="btn" href="https://soundcloud.com/basedd0di" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+    </div>
+
+    <div class="audio-controls">
+      <button id="playBtn">▶️ Play</button>
+      <button id="pauseBtn">⏸ Pause</button>
+      <input id="volumeSlider" type="range" min="0" max="100" value="50">
+    </div>
+
+    <footer>© <span id="y"></span> DODI</footer>
+  </main>
+
+  <iframe id="sc-player" 
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/diegointhedark/how-i-feel&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
+    allow="autoplay">
+  </iframe>
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script>
+    const iframeElement = document.getElementById('sc-player');
+    const widget = SC.Widget(iframeElement);
+
+    widget.bind(SC.Widget.Events.READY, function() {
+      widget.setVolume(50);
+      widget.play();
+    });
+
+    document.getElementById('playBtn').addEventListener('click', () => widget.play());
+    document.getElementById('pauseBtn').addEventListener('click', () => widget.pause());
+    document.getElementById('volumeSlider').addEventListener('input', (e) => {
+      widget.setVolume(e.target.value);
+    });
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
